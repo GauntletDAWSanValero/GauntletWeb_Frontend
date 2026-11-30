@@ -1,11 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PokeFireRed Gauntlet Web</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    
+
+    <header class="main-header">
+        <div class="container header-flex">
+            <h1 class="logo">PokeGauntlet</h1>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#/home" class="nav-btn active" data-path="home">Pagina principal</a></li><!--creacion de la pagina principal-->
+                    <li><a href="#/lista" class="nav-btn" data-path="lista">Mostrar Todos</a></li><!--creacion de la subpagina lista-->
+                    <li><a href="#/busqueda" class="nav-btn" data-path="busqueda">Buscar por Nombre</a></li><!--creacion de la subpagina busqueda-->
+                    <li><a href="#/anadir" class="nav-btn" data-path="anadir">Añadir Pokémon</a></li><!--creacion de la subpagina añadir pokemon-->
+                    <li><a href="#/modificar" class="nav-btn" data-path="modificar">Modificar Datos</a></li><!--creacion de la subpagina modificar datos-->
+                    <li><a href="#/eliminar" class="nav-btn" data-path="eliminar">Eliminar Pokémon</a></li><!--creacion de la subpagina eliminar pokemon-->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container"><!--contenedor con el texto de verificacion temporal-->
+            <!--subpagina inicial home-->
+            <section id="view-home" class="subpage">
+                <div class="placeholder-card">
+                    <h2>Aqui se explicara como va la pagina</h2>
+                    <p class="subtitle">seccion principal para explicar el funcionamiento de la pagina</p>
+                </div>
+            </section>
+            <!--subpagina lista-->
+            <section id="view-lista" class="subpage">
+                <div class="placeholder-card">
+                    <h2>Aqui se muestran todos los pokemons</h2>
+                    <p class="subtitle">Sección estética para el listado global de Pokémon.</p>
+                </div>
+                
+            </section>
+
+            <!--subpagina busqueda-->
+            <section id="view-busqueda" class="subpage">
+                <div class="placeholder-card">
+                    <h2>Aqui se busca un Pokemon por su nombre</h2>
+                    <p class="subtitle">Sección estética para el buscador de elementos.</p>
+                </div>
+            </section>
+
+            <!--subpagina añadir-->
+            <section id="view-anadir" class="subpage">
+                <div class="placeholder-card">
+                    <h2>Aqui se añade un nuevo Pokemon a la base de datos</h2>
+                    <p class="subtitle">Seccion estética para el formulario de insercion.</p>
+                </div>
+            </section>
+
+            <!--subpagina modificar-->
+            <section id="view-modificar" class="subpage">
+                <div class="placeholder-card">
+                    <h2>Aqui se cambian los datos de un pokemon</h2>
+                    <p class="subtitle">Seccion estetica para la edición de registros.</p>
+                </div>
+            </section>
+
+            <!--subpagina eliminar -->
+            <section id="view-eliminar" class="subpage">
+                <div class="placeholder-card">
+                    <h2>Aqui se eliminan los datos de un pokemon</h2>
+                    <p class="subtitle">Seccion estetica para el borrado de Pokemon de la base de datos.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
 </body>
 </html>

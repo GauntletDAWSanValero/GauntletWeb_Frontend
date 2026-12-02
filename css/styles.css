@@ -1,34 +1,233 @@
-/* FLEXBOX */
-.container {
-
+/*ajustes base*/
+:root {/*paleta de colores predefinida*/
+    --primary-color: #ef5350;/*color principal (rojo)*/
+    --dark-color: #263238;/*color secundario de contraste (negro)*/
+    --light-bg: #f5f7fa;/*color de fondo blanco ligeramente grisaceo*/
+    --white: #ffffff;/*color del fondo del contenedor blanco para un contraste con el fondo normal*/
+    --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;/*Fuentes de texto predefinidas*/
 }
 
-.item-flex {
-
+body {/*seleccion estetica del body*/
+    font-family: var(--font);/*se importan las fuentes del root*/
+    background-color: var(--light-bg);/*se importa el fondo principal del root*/
+    color: var(--dark-color);/*se imorta el color del texto para el body del root*/
+    margin: 0;/*se eliminan los margenes exteriores*/
 }
 
-/* GRID */
-.grid-container {
-    height: 200px;
+.container {/*definicion de margenes de tamaño de los contenedores*/
+    width: 95%;/*define que de ancho ocupe el 95% de la pantalla en dispositivos pequeños como moviles o tablets pequeñas*/
+    max-width: 1200px;/*limita el ancho maximo a 1200 pixeles en pantallas mayores*/
+    margin: 0 auto;/*centra horizontalemnte el contenedor en la pantalla*/
+}
+/*ajustes del header*/
+.main-header {/*se definen las bases del header*/
+    background-color: var(--dark-color);/*color de fondo del header*/
+    padding: 10px 0;/*margen de 10 pixeles por arriba y abajo del header*/
+}
+
+.header-flex {
+    display: flex;/*se pone la caja en modo flexible*/
+    justify-content: space-between;/*distribuye el contenido poniendo el logo a la izquierda y el menu de subpaginas a la derecha*/
+    align-items: center;/*centra el logo y el menu en sus respectivos lados*/
+    flex-wrap: nowrap; /*cancela todo salto de linea*/
+    gap: 20px;/*deja una separacion minima de 20 pixeles entre el logo y el menu para el caso de que se este usando una pantalla mas pequeña*/
+}
+
+.logo {
+    color: var(--primary-color);/*Se elige el color del texto del logo*/
+    font-size: 1.5rem;/*se ajusta el tamaño del texto*/
+    font-weight: bold;/*se pone el texto en negrita*/
+    white-space: nowrap; /*mantiene el logo en una linea unica*/
+}
+
+.nav-menu {
+    overflow-x: auto; /*permite el desplazamiento horizontal en el caso de que la pantalla sea muy pequeña*/
+    scrollbar-width: none; /*oculta la barra de desplazamiento en navegadores*/
+}
+
+.nav-menu ul {
+    display: flex;/*activa la flexbox para poner los elementos de la lista en fila*/
+    flex-wrap: nowrap; /*mantiene todos los elementos en una unica linea*/
+    padding: 0;/*elimina el espacio interior predeterminado*/
+    margin: 0;/*elimina los margenes exteriores predeterminados*/
+    gap: 8px;/*añade una separacion de 8 pixeles entre cada elemento de la lista*/
+}
+
+.nav-btn {
+    background: transparent;/*elimina el fondo predeterminado del boton*/
+    border: none;/*elimina los bordes del boton predeterminados*/
+    color: #b0bec5;/*le da color al texto del boton*/
+    padding: 10px 14px;/*añade un espacio vertical de 10 pixeles y uno horizontal de 14 pixeles*/
+    font-size: 0.9rem;/*ajusta el tamaño del texto de los botones*/
+    font-weight: 600;/*ajusta el grosor de la letra*/
+    cursor: pointer;/*cambia el cursor al pasar por encima*/
+    border-radius: 4px;/*redondea las esquinas del boton, solo es visible si es el de la subpagina seleccionada*/
+    white-space: nowrap; /*mantiene el texto en una unica linea*/
+    transition: all 0.2s ease;/*añade una transicion de 0.2 segundos en la que se suavizan los cambios*/
+}
+
+.nav-btn:hover {
+    color: var(--white);/*cambia el color del texto a blanco al pasar el cursor por encima*/
+    background-color: rgba(255, 255, 255, 0.05);/*le añade un fondo blanco semi transparente al pasar el cursor por encima*/
+}
+
+.nav-btn.active {
+    color: var(--white);/*cambia el color del texto cuando el boton es seleccionado*/
+    background-color: var(--primary-color);/*cambia el color de fondo del boton cuando es seleccionado*/
+}
+/*subpaginas*/
+.subpage {
+    display: none; /*oculta las subpaginas para que no salgan todas a la vez*/
+    margin-top: 40px;/*añade un margen de 40 pixeles con el header*/
+    animation: fadeIn 0.3s ease-out;/*añade una animacion al cambiar de subpagina*/
+}
+
+.subpage.active {
+    display: block; /*muestra solo el contenido de la subpagina seleccionada*/
+}
+
+.placeholder-card {
+    background-color: var(--white);/*ajusta el color del fondo del contenedor*/
+    border-top: 4px solid var(--primary-color);/*añade un borde rojo en el lado superior del contenedor*/
+    padding: 50px 20px;/*añade un margen minimo entre el texto y los bordes del contenedor de 50 pixeles verticales y 20 horizontales*/
+    border-radius: 8px;/*redondea las esquinas del contenedor*/
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);/*le añade una sombra al contenedor*/
+    text-align: center;/*se alinea el texto del contenedor al centro*/
+}
+
+.placeholder-card h2 {/*ajustes de los h2*/
+    font-size: 1.8rem;/*ajusta el tamaño el texto*/
+    margin-bottom: 10px;/*añade un margen inferior de 10 pixeles*/
+    color: var(--dark-color);/*ajusta el color del texto*/
+}
+
+.subtitle {/*ajustes de los subtitulos*/
+    color: #78909c;/*ajusta el color*/
+    font-size: 1rem;/*ajusta el tamaño*/
+}
+
+@keyframes fadeIn {/*ajustes de la transicion*/
+    from { opacity: 0; transform: translateY(5px); }/*empieza siendo invisible y 5 pixeles mas abajo*/
+    to { opacity: 1; transform: translateY(0); }/*acaba siendo completamente opaco y en su posicion original*/
+}
+
+/* Componentes funcionales y formularios */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    margin-top: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+}
+.main-content {
+    padding-bottom: 48px;
+}
+.api-status {
+    width: 95%;
+    max-width: 1200px;
+    margin: 18px auto 0;
+    color: #607d8b;
+    font-size: .9rem;
+}
+.api-status.error, .error {
+    color: #c62828;
+}
+.home-hint {
+    margin-top: 24px;
+    color: #607d8b;
+}
+.section-card {
+    background: var(--white);
+    padding: 28px;
+    border-radius:8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
+.section-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+.form-grid {
     display: grid;
-    grid-template-rows: 50px 300px auto;
-    grid-template-areas:
-        "header header"
-        "sidebar main"
-        "footer footer";
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    align-items: start;
 }
-
-.item-header {
-    grid-area: header;
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: .92rem;
+    font-weight: 600;
 }
-
-.item-main {
-    grid-area: main;
+.form-grid input { width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #cfd8dc;
+    border-radius: 5px;
+    font: inherit;
 }
-
-.item-sidebar {
-    grid-area: sidebar;
+.form-grid input:focus { outline: 2px solid rgba(239,83,80,.25);
+    border-color: var(--primary-color);
 }
-.item-footer {
-    grid-area: footer;
+.form-grid button {
+    border: 0;
+    border-radius: 5px;
+    padding: 12px 18px;
+    background: var(--primary-color);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 42px;
+}
+.form-grid button:hover {
+    filter: brightness(.94);
+}
+.form-grid .danger-button {
+    background: #b71c1c;
+}
+.pokemon-list {
+    display: grid;
+    gap: 12px;
+}
+.pokemon-card {
+    padding: 16px;
+    border: 1px solid #e0e6e9;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.pokemon-card h3 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+.pokemon-card p {
+    color: #607d8b;
+    font-size: .9rem;
+}
+.pokemon-card .pokemon-ivs {
+    align-self: center;
+}
+.result-area {
+    margin-top: 20px;
+}
+@media (max-width: 650px) {
+    .header-flex {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .section-card {
+        padding: 20px 14px;
+    }
 }

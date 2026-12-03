@@ -110,3 +110,124 @@ body {/*seleccion estetica del body*/
     from { opacity: 0; transform: translateY(5px); }/*empieza siendo invisible y 5 pixeles mas abajo*/
     to { opacity: 1; transform: translateY(0); }/*acaba siendo completamente opaco y en su posicion original*/
 }
+
+/* Componentes funcionales y formularios */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    margin-top: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+}
+.main-content {
+    padding-bottom: 48px;
+}
+.api-status {
+    width: 95%;
+    max-width: 1200px;
+    margin: 18px auto 0;
+    color: #607d8b;
+    font-size: .9rem;
+}
+.api-status.error, .error {
+    color: #c62828;
+}
+.home-hint {
+    margin-top: 24px;
+    color: #607d8b;
+}
+.section-card {
+    background: var(--white);
+    padding: 28px;
+    border-radius:8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
+.section-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: .92rem;
+    font-weight: 600;
+}
+.form-grid input { width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #cfd8dc;
+    border-radius: 5px;
+    font: inherit;
+}
+.form-grid input:focus { outline: 2px solid rgba(239,83,80,.25);
+    border-color: var(--primary-color);
+}
+.form-grid button {
+    border: 0;
+    border-radius: 5px;
+    padding: 12px 18px;
+    background: var(--primary-color);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 42px;
+}
+.form-grid button:hover {
+    filter: brightness(.94);
+}
+.form-grid .danger-button {
+    background: #b71c1c;
+}
+.pokemon-list {
+    display: grid;
+    gap: 12px;
+}
+.pokemon-card {
+    padding: 16px;
+    border: 1px solid #e0e6e9;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.pokemon-card h3 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+.pokemon-card p {
+    color: #607d8b;
+    font-size: .9rem;
+}
+.pokemon-card .pokemon-ivs {
+    align-self: center;
+}
+.result-area {
+    margin-top: 20px;
+}
+@media (max-width: 650px) {
+    .header-flex {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .section-card {
+        padding: 20px 14px;
+    }
+}

@@ -75,6 +75,13 @@ body {/*seleccion estetica del body*/
     color: var(--white);/*cambia el color del texto cuando el boton es seleccionado*/
     background-color: var(--primary-color);/*cambia el color de fondo del boton cuando es seleccionado*/
 }
+/*funcionalidades
+    hace lo mismo que las subpaginas pero sin esconderse    
+*/
+.page {
+    margin-top: 40px;
+}
+
 /*subpaginas*/
 .subpage {
     display: none; /*oculta las subpaginas para que no salgan todas a la vez*/
@@ -193,6 +200,41 @@ body {/*seleccion estetica del body*/
 }
 .form-grid .danger-button {
     background: #b71c1c;
+}
+
+.hide {
+    display:none;
+}
+
+.show {
+    display:block;
+}
+
+.ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0
+}
+
+.button {
+    border: none;
+    display: inline-block;
+    padding: 8px 16px;
+    overflow: hidden;
+    text-align: left;
+    color: inherit;
+    background-color: inherit;
+    cursor: pointer;
+    white-space: nowrap 
+}
+
+.light-red {
+    color:#fff!important;
+    background-color:#f57878!important
+}
+.block {
+    display: block;
+    width: 100% 
 }
 .pokemon-list {
     display: grid;

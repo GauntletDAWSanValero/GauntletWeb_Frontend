@@ -6,14 +6,40 @@
     <title>Pokedex de Poke FireRed Gauntlet</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="pokedex.js"></script>
 </head>
 <body>
     <header class="main-header">
-
+        <div class="container header-flex">
+            <nav>
+                <a href="index.html">
+                    <h1 class="logo">PokeGauntlet</h1>
+                </a>
+            </nav>
+        </div>
     </header>
     <main>
         <div>
-            <h1>Menú Pokedex</h1>    
+            <section id="lista-pokedex" class="page">
+                <div class="section-card">
+                    <button onclick="getPokedex('pokedex')" class="button block light-red">
+                        Consultar Pokedex
+                    </button>
+                    <div id="pokedex" class="hide">
+                        <ul class="ul">
+                            <li>Pikachu</li>
+                            <li>Charmander</li>
+                            <li>Charizard</li>
+                        </ul> 
+                    </div>
+                </div>
+            </section>
+
+            <section id="buscar-pokedex" class="page">
+                <div class="section-card">
+                    <h2>Buscar Pokemon en la Pokedex</h2>
+                </div>
+            </section>
         </div>
     </main>
 </body>

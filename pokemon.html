@@ -92,7 +92,7 @@
             </form>
         </section>
 
-        <section class="pokemon-form-card"><!--eliminacion de un pokemon-->
+        <section class="pokemon-form-card">
             <div class="pokemon-form-heading">
                 <span class="pokemon-form-kicker">ELIMINACION DE POKEMON</span>
                 <h2>Eliminar Pokémon</h2>
@@ -102,7 +102,7 @@
             <form id="create-form" class="pokemon-create-form">
                 <div class="pokemon-form-section">
                     <div class="pokemon-form-grid">
-                        <label class="pokemon-field pokemon-field-wide">Apodo<!--nombre del pokemon-->
+                        <label class="pokemon-field pokemon-field-wide">Apodo
                             <input name="nickname" type="text" required maxlength="80">
                         </label>
                     </div>
@@ -110,13 +110,13 @@
 
                 <div class="pokemon-form-actions">
                     <span>Asegurate de que vayas a eliminar el pokémon correcto.</span>
-                    <button type="submit" class="pokedex-button pokemon-submit">Guardar Pokémon</button>
+                    <button onclick="confirmarEliminar()" type="submit" class="pokedex-button pokemon-submit">Eliminar Pokémon</button>
                 </div>
                 <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
             </form>
         </section>
 
-        <section class="pokemon-form-card"><!--modificacion de datos de un pokemon-->
+        <section class="pokemon-form-card">
             <div class="pokemon-form-heading">
                 <span class="pokemon-form-kicker">AJUSTE DE EQUIPO</span>
                 <h2>Modificar Pokémon</h2>
@@ -316,6 +316,7 @@
                 <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
             </form>
         </section>
+        <script src="js/pokemon.js"></script>
     </main>
 
     <script>

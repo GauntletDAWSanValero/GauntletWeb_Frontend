@@ -12,7 +12,7 @@ function getInnerHTMLByPokemonName(pokemonName) {
         case 'pdgy':
             innerHTML = `<tr>
                         <td>Pidgey</td>
-                        <td><img src="https://play.pokemonshowdown.com/sprites/gen5/pidgey.png" alt="Pidgey"></td><td class="normal">Normal</td>
+                        <td><img src="/assets/sprites/pidgey.png" alt="Pidgey"></td><td class="normal">Normal</td>
                         <td class="flying">Flying</td>
                         <td>40</td>
                         <td>45</td>
@@ -27,7 +27,7 @@ function getInnerHTMLByPokemonName(pokemonName) {
         case 'pdgtt':
             innerHTML = `<tr>
                         <td>Pidgeotto</td>
-                        <td><img src="https://play.pokemonshowdown.com/sprites/gen5/pidgeotto.png" alt="Pidgeotto"></td>
+                        <td><img src="/assets/sprites/pidgeotto.png" alt="Pidgeotto"></td>
                         <td class="normal">Normal</td>
                         <td class="flying">Flying</td>
                         <td>63</td>
@@ -43,7 +43,7 @@ function getInnerHTMLByPokemonName(pokemonName) {
         case 'snst':
             innerHTML = `<tr>
                         <td>Sinistea</td>
-                        <td><img src="https://play.pokemonshowdown.com/sprites/gen5/sinistea.png" alt="Sinistea"></td>
+                        <td><img src="/assets/sprites/sinistea.png" alt="Sinistea"></td>
                         <td class="ghost">Ghost</td>
                         <td></td>
                         <td>40</td>
@@ -59,7 +59,7 @@ function getInnerHTMLByPokemonName(pokemonName) {
         case 'pnchm':
             innerHTML = `<tr>
                         <td>Pancham</td>
-                        <td><img src="https://play.pokemonshowdown.com/sprites/gen5/pancham.png" alt="Pancham"></td>
+                        <td><img src="/assets/sprites/pancham.png" alt="Pancham"></td>
                         <td class="fighting">Fighting</td>
                         <td class="dark">Dark</td>
                         <td>67</td>
@@ -74,7 +74,7 @@ function getInnerHTMLByPokemonName(pokemonName) {
         case 'ymsk':
             innerHTML = `<tr>
                         <td>Yamask-Galar</td>
-                        <td><img src="https://play.pokemonshowdown.com/sprites/gen5/yamask-galar.png" alt="Yamask-Galar"></td>
+                        <td><img src="/assets/sprites/yamask-galar.png" alt="Yamask-Galar"></td>
                         <td class="ground">Ground</td>
                         <td class="ghost">Ghost</td>
                         <td>38</td>
@@ -90,7 +90,7 @@ function getInnerHTMLByPokemonName(pokemonName) {
         case 'rkd':
             innerHTML = `<tr>
                         <td>Rookidee</td>
-                            <td><img src="https://play.pokemonshowdown.com/sprites/gen5/rookidee.png" alt="Rookidee"></td>
+                            <td><img src="/assets/sprites/rookidee.png" alt="Rookidee"></td>
                             <td class="flying">Flying</td>
                             <td></td>
                             <td>38</td>
@@ -105,7 +105,7 @@ function getInnerHTMLByPokemonName(pokemonName) {
         case 'crvsqr':
             innerHTML = `<tr>
                         <td>Corvisquire</td>
-                        <td><img src="https://play.pokemonshowdown.com/sprites/gen5/corvisquire.png" alt="Corvisquire"></td>
+                        <td><img src="/assets/sprites/corvisquire.png" alt="Corvisquire"></td>
                         <td class="flying">Flying</td>
                         <td></td>
                         <td>68</td>

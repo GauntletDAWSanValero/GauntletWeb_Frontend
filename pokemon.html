@@ -17,7 +17,7 @@
         </header>
 
         <main class="container pokemon-page">
-            <section class="pokemon-form-card"><!--Creacion de un pokemon-->
+            <section class="pokemon-form-card">
                 <div class="pokemon-form-heading">
                     <span class="pokemon-form-kicker">REGISTRO DE EQUIPO</span>
                     <h2>Añadir Pokémon</h2>
@@ -29,39 +29,10 @@
                         <h3><span>01</span> Información general</h3>
                         <div class="pokemon-form-grid">
                             <label class="pokemon-field pokemon-field-wide">Apodo
-                                <input name="nickname" type="text" required maxlength="80" placeholder="Ej. Pikachu"><!--Apodo del pokemon-->
+                                <input name="nickname" type="text" required maxlength="80" placeholder="Ej. Pikachu">
                             </label>
                             <label class="pokemon-field">Nivel
-                                <input name="level" type="number" min="1" max="100" value="1" required><!--Nivel del pokemon-->
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="pokemon-form-section">
-                        <h3><span>02</span> Tipos</h3>
-                        <div class="pokemon-form-grid">
-                            <label class="pokemon-field">Tipo principal
-                                <select id="type1" name="type1" required><!--Tipo principal del pokemon-->
-                                    <option value="">Selecciona el tipo principal</option>
-                                    <option>Acero</option><option>Agua</option><option>Bicho</option>
-                                    <option>Dragón</option><option>Eléctrico</option><option>Fantasma</option>
-                                    <option>Fuego</option><option>Hada</option><option>Hielo</option>
-                                    <option>Lucha</option><option>Normal</option><option>Planta</option>
-                                    <option>Psíquico</option><option>Roca</option><option>Siniestro</option>
-                                    <option>Tierra</option><option>Veneno</option><option>Volador</option>
-                                </select>
-                            </label>
-                            <label class="pokemon-field">Tipo secundario 
-                                <select id="type2" name="type2"><!--tiop secundario del pokemon-->
-                                    <option value="">Sin tipo secundario</option>
-                                    <option>Acero</option><option>Agua</option><option>Bicho</option>
-                                    <option>Dragón</option><option>Eléctrico</option><option>Fantasma</option>
-                                    <option>Fuego</option><option>Hada</option><option>Hielo</option>
-                                    <option>Lucha</option><option>Normal</option><option>Planta</option>
-                                    <option>Psíquico</option><option>Roca</option><option>Siniestro</option>
-                                    <option>Tierra</option><option>Veneno</option><option>Volador</option>
-                                </select>
-                                <span class="optional-tag">OPCIONAL</span>
+                                <input name="level" type="number" min="1" max="100" value="1" required>
                             </label>
                         </div>
                     </div>
@@ -69,24 +40,24 @@
                     <div class="pokemon-form-section">
                         <div class="pokemon-stats-heading">
                             <div>
-                                <h3><span>03</span> Valores individuales</h3>
+                                <h3><span>02</span> Estadísticas IVs</h3>
                                 <p>Introduce un valor entre 0 y 31 para cada estadística.</p>
                             </div>
                             <span class="pokemon-iv-limit">MÁX. 31 IV</span>
                         </div>
-                        <div class="pokemon-form-grid pokemon-iv-grid"><!--IV del pokemon-->
-                            <label class="pokemon-field">PS <input name="hp_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Ataque <input name="atk_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Defensa <input name="def_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">At. especial <input name="spa_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Def. especial <input name="spd_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Velocidad <input name="spe_iv" type="number" min="0" max="31" value="0" required></label>
+                        <div class="pokemon-form-grid pokemon-iv-grid">
+                            <label class="pokemon-field">HP <input name="hp_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Attack <input name="atk_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Defense <input name="def_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Sp.Attack <input name="spa_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Sp.Defense <input name="spd_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Speed <input name="spe_iv" type="number" min="0" max="31" value="0" required></label>
                         </div>
                     </div>
 
                     <div class="pokemon-form-actions">
                         <span>Revisa los datos antes de registrar tu Pokémon.</span>
-                        <button type="submit" class="pokedex-button pokemon-submit">Guardar Pokémon</button>
+                        <button type="submit" class="pokedex-button pokemon-submit" onclick="createPokemon()">Guardar Pokémon</button>
                     </div>
                     <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
                 </form>
@@ -99,7 +70,7 @@
                     <p>Elimina un pokemon del equipo.</p>
                 </div>
 
-                <form id="create-form" class="pokemon-create-form">
+                <form id="delete-form" class="pokemon-create-form">
                     <div class="pokemon-form-section">
                         <div class="pokemon-form-grid">
                             <label class="pokemon-field pokemon-field-wide">Apodo
@@ -112,7 +83,7 @@
                         <span>Asegurate de que vayas a eliminar el pokémon correcto.</span>
                         <button onclick="confirmarEliminar()" type="submit" class="pokedex-button pokemon-submit">Eliminar Pokémon</button>
                     </div>
-                    <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
+                    <p id="delete-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
                 </form>
             </section>
 
@@ -123,11 +94,11 @@
                     <p>Configura los nuevos datos de tu compañero.</p>
                 </div>
 
-                <form id="create-form" class="pokemon-create-form">
+                <form id="modify-form" class="pokemon-create-form">
                     <div class="pokemon-form-section">
                         <h3><span>01</span> Información general</h3>
                         <div class="pokemon-form-grid">
-                            <label class="pokemon-field">Especie:<!--especie del pokemon-->
+                            <label class="pokemon-field">Especie:
                                 <select id="especie" name="especie">
                                     <option>Pidgey</option>
                                     <option>Pidgeotto</option>
@@ -150,19 +121,30 @@
                     <div class="pokemon-form-section">
                         <div class="pokemon-stats-heading">
                             <div>
-                                <h3><span>02</span> Valores individuales</h3>
-                                <p>Introduce un valor entre 0 y 31 para las IV, los demas son desplegables.</p>
+                                <h3><span>02</span> Estadísticas IVs</h3>
+                                <p>Introduce un valor entre 0 y 31 para las IV.</p>
                             </div>
                             <span class="pokemon-iv-limit">MÁX. 31 IV</span>
                         </div>
-                        <div class="pokemon-form-grid pokemon-iv-grid"><!--nuevas IV-->
-                            <label class="pokemon-field">PS <input name="hp_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Ataque <input name="atk_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Defensa <input name="def_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">At. especial <input name="spa_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Def. especial <input name="spd_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Velocidad <input name="spe_iv" type="number" min="0" max="31" value="0" required></label>
-                            <label class="pokemon-field">Habilidad:<!--nueva habilidad-->
+                        <div class="pokemon-form-grid pokemon-iv-grid">
+                            <label class="pokemon-field">HP <input name="hp_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Attack <input name="atk_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Defense <input name="def_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Sp.Attack <input name="spa_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Sp.Defense <input name="spd_iv" type="number" min="0" max="31" value="0" required></label>
+                            <label class="pokemon-field">Speed <input name="spe_iv" type="number" min="0" max="31" value="0" required></label>
+                        </div>
+                    </div>
+
+                    <div class="pokemon-form-section">
+                        <div class="pokemon-stats-heading">
+                            <div>
+                                <h3><span>03</span> Otros Valores</h3>
+                                <p>Estos valores no se pueden introducir durante la creación de Pokemon</p>
+                            </div>  
+                        </div>
+                        <div class="pokemon-form-grid pokemon-iv-grid">
+                            <label class="pokemon-field">Habilidad:
                                 <select id="ability" name="ability">
                                     <option>Keen Eye</option>
                                     <option>Tangled Feet</option>
@@ -176,7 +158,7 @@
                                     <option>Unnerve</option>
                                 </select>
                             </label>
-                            <label class="pokemon-field">Objeto:<!--nuevo objeto-->
+                            <label class="pokemon-field">Objeto:
                                 <select id="item" name="item">
                                     <option>Sin objeto</option>
                                     <option>Oran Berry</option>
@@ -187,7 +169,7 @@
                                 <span class="optional-tag">OPCIONAL</span>
                             </label>
 
-                            <label class="pokemon-field">Ubicación:<!--ubicacion de obtencion-->
+                            <label class="pokemon-field">Ubicación:
                                 <select id="location" name="location">
                                     <option>Route 1</option>
                                     <option>Route 21 North</option>
@@ -198,7 +180,7 @@
                                     <option>Pewter City</option>
                                 </select>
                             </label>
-                            <label class="pokemon-field">Naturaleza:<!--nueva naturaleza-->
+                            <label class="pokemon-field">Naturaleza:
                                 <select id="nature" name="nature_id">
                                     <option>Lonely</option>
                                     <option>Brave</option>
@@ -227,7 +209,7 @@
                                     <option>Serious</option>
                                 </select>
                             </label>
-                            <label class="pokemon-field">Movimiento 1:<!--movimiento 1-->
+                            <label class="pokemon-field">Movimiento 1:
                                 <select id="move_1" name="move_1_id">
                                     <option>Tackle</option>
                                     <option>Flamethrower</option>
@@ -246,7 +228,7 @@
                                     <option>Protect</option>
                                 </select>
                             </label>
-                            <label class="pokemon-field">Movimiento 2:<!--movimiento 2-->
+                            <label class="pokemon-field">Movimiento 2:
                                 <select id="move_2" name="move_2_id">
                                     <option>Tackle</option>
                                     <option>Flamethrower</option>
@@ -266,7 +248,7 @@
                                 </select>
                                 <span class="optional-tag">OPCIONAL</span>
                             </label>
-                            <label class="pokemon-field">Movimiento 3:<!--movimiento 3-->
+                            <label class="pokemon-field">Movimiento 3:
                                 <select id="move_3" name="move_3_id">
                                     <option>Tackle</option>
                                     <option>Flamethrower</option>
@@ -286,7 +268,7 @@
                                 </select>
                                 <span class="optional-tag">OPCIONAL</span>
                             </label>
-                            <label class="pokemon-field">Movimiento 4:<!--movimiento 4-->
+                            <label class="pokemon-field">Movimiento 4:
                                 <select id="move_4" name="move_4_id">
                                     <option>Tackle</option>
                                     <option>Flamethrower</option>
@@ -311,21 +293,12 @@
 
                     <div class="pokemon-form-actions">
                         <span>Revisa los datos antes de modificar a tu Pokémon.</span>
-                        <button type="submit" class="pokedex-button pokemon-submit">Guardar Cambios</button>
+                        <button onclick="modifyPokemon()" type="submit" class="pokedex-button pokemon-submit">Guardar Cambios</button>
                     </div>
-                    <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
+                    <p id="modify-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
                 </form>
             </section>
             <script src="js/pokemon.js"></script>
         </main>
-
-        <script>
-            // Simulación visual: muestra una confirmación sin enviar datos al servidor.
-            document.getElementById('create-form').addEventListener('submit', function (event) {
-                event.preventDefault();
-                document.getElementById('pokemon-form-feedback').textContent =
-                    '¡Pokémon preparado! (Vista de demostración: no se han guardado datos.)';
-            });
-        </script>
     </body>
 </html>

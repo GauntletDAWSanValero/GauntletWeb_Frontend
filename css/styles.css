@@ -25,6 +25,8 @@ body {/*seleccion estetica del body*/
     padding: 10px 0;/*margen de 10 pixeles por arriba y abajo del header*/
 }
 
+
+
 .header-flex {
     display: flex;/*se pone la caja en modo flexible*/
     justify-content: space-between;/*distribuye el contenido poniendo el logo a la izquierda y el menu de subpaginas a la derecha*/
@@ -76,11 +78,9 @@ body {/*seleccion estetica del body*/
     background-color: var(--primary-color);/*cambia el color de fondo del boton cuando es seleccionado*/
 }
 /*funcionalidades
-    hace lo mismo que las subpaginas pero sin esconderse    
+    
 */
-.page {
-    margin-top: 40px;
-}
+
 
 /*subpaginas*/
 .subpage {
@@ -112,6 +112,8 @@ body {/*seleccion estetica del body*/
     color: #78909c;/*ajusta el color*/
     font-size: 1rem;/*ajusta el tamaño*/
 }
+
+
 
 @keyframes fadeIn {/*ajustes de la transicion*/
     from { opacity: 0; transform: translateY(5px); }/*empieza siendo invisible y 5 pixeles mas abajo*/
@@ -264,12 +266,245 @@ body {/*seleccion estetica del body*/
 .result-area {
     margin-top: 20px;
 }
+
+/* POKEDEX CSS */
+
+.pokedex-background {
+    background-color: #263238;
+}
+.pokedex-header {
+    background-color: #E25041;
+    padding: 10px 0;
+    text-justify: center;
+}
+
+.pokedex-table-container {
+    width: 100%;
+}
+.pokedex-table {
+    margin: 20px 0px;
+    border: 1px solid #455A64;
+    padding: 8px;
+    color: #FFFFFF;
+    width: 95%;
+}
+
+td, th {
+    padding: 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+tr:nth-child(odd){
+    background-color: #303E46;
+}
+tr:nth-child(even){
+    background-color: #37474F;
+}
+tr:hover {
+    background-color: #e2514111;
+}
+th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: #E25041;
+    color: #ECEFF1;
+}
+
+.pokedex-button {
+    margin-left: 10px;
+    border: 0;
+    border-radius: 5px;
+    padding: 12px 18px;
+    background-color: #E25041;
+    color: #FFFFFF;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background-color: #C94538;
+}
+button:active {
+    background-color: #A9362D;
+}
+
+.pokedex-input { 
+    width: 100%;
+    padding: 5px;
+    background-color: #263238;
+    color: #ECEFF1;
+    border: 2px solid #546E7A;
+    border-radius: 5px;
+    min-width: 0;
+}
+.pokedex-input:focus {
+    outline: none;
+    border: 2px solid #E25041;
+}
+#pokemon-name::placeholder {
+    color: #90A4AE;
+}
+
+.logo-pokedex {
+    color: #ffecec;
+    font-size: 1.5rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pokedex-subtitle {
+    color: #E25041;
+    font-size: 1.5rem;
+}
+
+.pokedex-link {
+    text-decoration: none;
+}
+
+/* Hace lo mismo que las subpaginas pero sin esconderse */
+.page {
+    margin-top: 40px;
+}
+
+.pokedexget-card {
+    margin: 20px 0;
+    background: transparent;
+    padding: 28px;
+    border-radius:8px;
+}
+
+.pokedex-search-body {
+        justify-content: center;
+    }
+
+.pokedexsearch-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    background: #303E46;
+    padding: 28px;
+    border-radius:8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    width: 50%;
+}
+
+.yes {
+    color: #39cc3b;
+}
+.no {
+    color: #ff3434;
+}
+
+.normal {
+    color: #b3b3b3;
+}
+.fire {
+    color: #ff3434;
+}
+.water {
+    color: #4097fc;
+}
+.electric {
+    color: #ffe630;
+}
+.grass {
+    color: #39cc3b;
+}
+.ice {
+    color: #bfe1f6;
+}
+.fighting {
+    color: #9e4a4a;
+}
+.poison {
+    color: #7e35ce;
+}
+.ground {
+    color: #b6a066;
+}
+.flying {
+    color: #83a2e9;
+}
+.psychic {
+    color: #fa73ce;
+}
+.bug {
+    color: #9daf6a;
+}
+.rock {
+    color: #b6a38c;
+}
+.ghost {
+    color: #6567a7;
+}
+.dragon {
+    color: #745bff;
+}
+.dark {
+    color: #705b5b;
+}
+.steel {
+    color: #b3adad;
+}
+.fairy {
+    color: #e0a5d7;
+}
+
+/* RESPONSIVE DISEÑO */
+/*
+    Usamos scroll horizontal en las tablas de la pokedex cuando
+    la pantalla es demasiado pequeña, ya que es la manera más
+    sencilla sin tener que ocultar columnas o cualquier otra 
+    solución extraña. Para probarlo en pc haz shift + rueda
+    del ratón
+*/
 @media (max-width: 650px) {
+
     .header-flex {
         align-items: flex-start;
         flex-direction: column;
     }
+
     .section-card {
         padding: 20px 14px;
+    }
+
+    /* POKEDEX */
+
+    .pokedex-table {
+        min-width: 1000px;
+    }
+
+    .pokedex-table-container {
+        overflow-x: auto;
+    }
+
+    .pokedexsearch-card {
+        width: 85%;
+    }
+
+    /* Es necesario hacerlo con td ya que si no el texto
+        insertado de forma dinámica no es cogido por el CSS,
+        al menos no he conseguido hacerlo de otra forma! */
+    #pokedex-search-body td {
+        text-align: left;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .pokedex-table {
+        min-width: 1000px;
+    }
+
+    .pokedex-table-container {
+        overflow-x: auto;
+    }
+
+    #pokedex-search-body td {
+        text-align: left;
+    }
+
+    .pokedexsearch-card {
+        width: 90%;
     }
 }

@@ -6,41 +6,176 @@
     <title>Pokedex de Poke FireRed Gauntlet</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
-    <script type="module" src="pokedex.js"></script>
 </head>
-<body>
-    <header class="main-header">
-        <div class="container header-flex">
-            <nav>
-                <a href="index.html">
-                    <h1 class="logo">PokeGauntlet</h1>
+<body class="pokedex-background">
+    <header class="pokedex-header">
+        <div class="container">
+            <nav class="header-flex">
+                <a class="pokedex-link" href="index.html">
+                    <h1 class="logo-pokedex">PokeGauntlet</h1>
                 </a>
             </nav>
         </div>
     </header>
     <main>
         <div>
-            <section id="lista-pokedex" class="page">
-                <div class="section-card">
-                    <button onclick="getPokedex('pokedex')" class="button block light-red">
-                        Consultar Pokedex
-                    </button>
-                    <div id="pokedex" class="hide">
-                        <ul class="ul">
-                            <li>Pikachu</li>
-                            <li>Charmander</li>
-                            <li>Charizard</li>
-                        </ul> 
+            <section id="buscar-pokedex" class="page container">
+                <div class="pokedexget-card">
+                    <h2 class="pokedex-subtitle"> 
+                        Search Pokemon In Pokedex
+                    </h2>
+
+                    <div id="pokedex-search-filters" class="pokedexsearch-card">
+                        <input class="pokedex-input" type="text" id="pokemon-name" name="pokemon-name" placeholder="Ejemplo: Pidgey" required>
+                        <button class="pokedex-button" onclick="searchPokedexMocked(document.getElementById('pokemon-name').value)">Buscar</button>
                     </div>
+
+                    <div id="pokedex-search-results" class="hide pokedex-table-container">
+                        <table class="pokedex-table">
+                            <thead id="pokedex-search-head">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Image</th>
+                                    <th>Tipo 1</th>
+                                    <th>Tipo 2</th>
+                                    <th>Base HP</th>
+                                    <th>Base Attack</th>
+                                    <th>Base Defense</th>
+                                    <th>Base Sp.Attack</th>
+                                    <th>Base Sp.Defense</th>
+                                    <th>Base Speed</th>
+                                    <th>Obtainable</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pokedex-search-body" class="pokedex-search-body">
+                                <!-- Aquí se llenará la tabla con los datos de la Pokedex -->
+                            </tbody>
+                        </table>
                 </div>
             </section>
 
-            <section id="buscar-pokedex" class="page">
-                <div class="section-card">
-                    <h2>Buscar Pokemon en la Pokedex</h2>
+            <section id="lista-pokedex" class="page container">
+                <div class="pokedexget-card">
+                    <h2 class="pokedex-subtitle"> 
+                        Pokedex FireRed Gauntlet
+                    </h2>
+                    <div id="pokedex" class="pokedex-table-container">
+                        <table class="pokedex-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Image</th>
+                                    <th>Tipo 1</th>
+                                    <th>Tipo 2</th>
+                                    <th>Base HP</th>
+                                    <th>Base Attack</th>
+                                    <th>Base Defense</th>
+                                    <th>Base Sp.Attack</th>
+                                    <th>Base Sp.Defense</th>
+                                    <th>Base Speed</th>
+                                    <th>Obtainable</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pokedex_body">
+                                <tr>
+                                    <td>Pidgey</td>
+                                    <td><img src="https://play.pokemonshowdown.com/sprites/gen5/pidgey.png" alt="Pidgey"></td>
+                                    <td class="normal">Normal</td>
+                                    <td class="flying">Flying</td>
+                                    <td>40</td>
+                                    <td>45</td>
+                                    <td>40</td>
+                                    <td>35</td>
+                                    <td>35</td>
+                                    <td>56</td>
+                                    <td class="yes">Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Pidgeotto</td>
+                                    <td><img src="https://play.pokemonshowdown.com/sprites/gen5/pidgeotto.png" alt="Pidgeotto"></td>
+                                    <td class="normal">Normal</td>
+                                    <td class="flying">Flying</td>
+                                    <td>63</td>
+                                    <td>60</td>
+                                    <td>55</td>
+                                    <td>50</td>
+                                    <td>50</td>
+                                    <td>71</td>
+                                    <td class="yes">Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Sinistea</td>
+                                    <td><img src="https://play.pokemonshowdown.com/sprites/gen5/sinistea.png" alt="Sinistea"></td>
+                                    <td class="ghost">Ghost</td>
+                                    <td></td>
+                                    <td>40</td>
+                                    <td>45</td>
+                                    <td>45</td>
+                                    <td>74</td>
+                                    <td>54</td>
+                                    <td>50</td>
+                                    <td class="no">No</td>
+                                </tr>
+                                <tr>
+                                    <td>Pancham</td>
+                                    <td><img src="https://play.pokemonshowdown.com/sprites/gen5/pancham.png" alt="Pancham"></td>
+                                    <td class="fighting">Fighting</td>
+                                    <td class="dark">Dark</td>
+                                    <td>67</td>
+                                    <td>82</td>
+                                    <td>62</td>
+                                    <td>46</td>
+                                    <td>48</td>
+                                    <td>43</td>
+                                    <td class="yes">Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Yamask-Galar</td>
+                                    <td><img src="https://play.pokemonshowdown.com/sprites/gen5/yamask-galar.png" alt="Yamask-Galar"></td>
+                                    <td class="ground">Ground</td>
+                                    <td class="ghost">Ghost</td>
+                                    <td>38</td>
+                                    <td>55</td>
+                                    <td>85</td>
+                                    <td>30</td>
+                                    <td>65</td>
+                                    <td>30</td>
+                                    <td class="no">No</td>
+                                </tr>
+                                <tr>
+                                    <td>Rookidee</td>
+                                        <td><img src="https://play.pokemonshowdown.com/sprites/gen5/rookidee.png" alt="Rookidee"></td>
+                                        <td class="flying">Flying</td>
+                                        <td></td>
+                                        <td>38</td>
+                                        <td>47</td>
+                                        <td>35</td>
+                                        <td>33</td>
+                                        <td>35</td>
+                                        <td>57</td>
+                                        <td class="yes">Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Corvisquire</td>
+                                        <td><img src="https://play.pokemonshowdown.com/sprites/gen5/corvisquire.png" alt="Corvisquire"></td>
+                                        <td class="flying">Flying</td>
+                                        <td></td>
+                                        <td>68</td>
+                                        <td>67</td>
+                                        <td>55</td>
+                                        <td>43</td>
+                                        <td>55</td>
+                                        <td>77</td>
+                                        <td class="yes">Yes</td>
+                                </tr>
+                                    
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
         </div>
     </main>
+    <script src="js/pokedex.js"></script>
 </body>
 </html>

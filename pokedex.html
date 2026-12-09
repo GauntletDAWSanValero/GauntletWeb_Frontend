@@ -30,7 +30,7 @@
                         <button class="pokedex-button" onclick="searchPokedexMocked(document.getElementById('pokemon-name').value)">Buscar</button>
                     </div>
 
-                    <div id="pokedex-search-results" class="hide">
+                    <div id="pokedex-search-results" class="hide pokedex-table-container">
                         <table class="pokedex-table">
                             <thead id="pokedex-search-head">
                                 <tr>
@@ -47,7 +47,7 @@
                                     <th>Obtainable</th>
                                 </tr>
                             </thead>
-                            <tbody id="pokedex-search-body">
+                            <tbody id="pokedex-search-body" class="pokedex-search-body">
                                 <!-- Aquí se llenará la tabla con los datos de la Pokedex -->
                             </tbody>
                         </table>
@@ -59,7 +59,7 @@
                     <h2 class="pokedex-subtitle"> 
                         Pokedex FireRed Gauntlet
                     </h2>
-                    <div id="pokedex">
+                    <div id="pokedex" class="pokedex-table-container">
                         <table class="pokedex-table">
                             <thead>
                                 <tr>

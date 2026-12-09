@@ -266,15 +266,6 @@ body {/*seleccion estetica del body*/
 .result-area {
     margin-top: 20px;
 }
-@media (max-width: 650px) {
-    .header-flex {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-    .section-card {
-        padding: 20px 14px;
-    }
-}
 
 /* POKEDEX CSS */
 
@@ -287,6 +278,9 @@ body {/*seleccion estetica del body*/
     text-justify: center;
 }
 
+.pokedex-table-container {
+    width: 100%;
+}
 .pokedex-table {
     margin: 20px 0px;
     border: 1px solid #455A64;
@@ -294,6 +288,7 @@ body {/*seleccion estetica del body*/
     color: #FFFFFF;
     width: 95%;
 }
+
 td, th {
     padding: 8px;
     text-align: center;
@@ -333,12 +328,13 @@ button:active {
 }
 
 .pokedex-input { 
-    width: 80%;
+    width: 100%;
     padding: 5px;
     background-color: #263238;
     color: #ECEFF1;
     border: 2px solid #546E7A;
     border-radius: 5px;
+    min-width: 0;
 }
 .pokedex-input:focus {
     outline: none;
@@ -376,7 +372,14 @@ button:active {
     border-radius:8px;
 }
 
+.pokedex-search-body {
+        justify-content: center;
+    }
+
 .pokedexsearch-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin: 20px 0;
     background: #303E46;
     padding: 28px;
@@ -445,4 +448,63 @@ button:active {
 }
 .fairy {
     color: #e0a5d7;
+}
+
+/* RESPONSIVE DISEÑO */
+/*
+    Usamos scroll horizontal en las tablas de la pokedex cuando
+    la pantalla es demasiado pequeña, ya que es la manera más
+    sencilla sin tener que ocultar columnas o cualquier otra 
+    solución extraña. Para probarlo en pc haz shift + rueda
+    del ratón
+*/
+@media (max-width: 650px) {
+
+    .header-flex {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-card {
+        padding: 20px 14px;
+    }
+
+    /* POKEDEX */
+
+    .pokedex-table {
+        min-width: 1000px;
+    }
+
+    .pokedex-table-container {
+        overflow-x: auto;
+    }
+
+    .pokedexsearch-card {
+        width: 85%;
+    }
+
+    /* Es necesario hacerlo con td ya que si no el texto
+        insertado de forma dinámica no es cogido por el CSS,
+        al menos no he conseguido hacerlo de otra forma! */
+    #pokedex-search-body td {
+        text-align: left;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .pokedex-table {
+        min-width: 1000px;
+    }
+
+    .pokedex-table-container {
+        overflow-x: auto;
+    }
+
+    #pokedex-search-body td {
+        text-align: left;
+    }
+
+    .pokedexsearch-card {
+        width: 90%;
+    }
 }

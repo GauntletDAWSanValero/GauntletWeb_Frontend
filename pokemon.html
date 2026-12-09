@@ -28,6 +28,15 @@
                 <div class="pokemon-form-section">
                     <h3><span>01</span> Información general</h3>
                     <div class="pokemon-form-grid">
+                        <label class="pokemon-field">Especie
+                            <select id="especie" name="especie">
+                                <option>Pidgey</option>
+                                <option>Pidgeotto</option>
+                                <option>Pancham</option>
+                                <option>Rookidee</option>
+                                <option>Corvisquire</option>
+                            </select>
+                        </label>
                         <label class="pokemon-field pokemon-field-wide">Apodo
                             <input name="nickname" type="text" required maxlength="80" placeholder="Ej. Pikachu">
                         </label>
@@ -38,38 +47,9 @@
                 </div>
 
                 <div class="pokemon-form-section">
-                    <h3><span>02</span> Tipos</h3>
-                    <div class="pokemon-form-grid">
-                        <label class="pokemon-field">Tipo principal
-                            <select id="type1" name="type1" required>
-                                <option value="">Selecciona el tipo principal</option>
-                                <option>Acero</option><option>Agua</option><option>Bicho</option>
-                                <option>Dragón</option><option>Eléctrico</option><option>Fantasma</option>
-                                <option>Fuego</option><option>Hada</option><option>Hielo</option>
-                                <option>Lucha</option><option>Normal</option><option>Planta</option>
-                                <option>Psíquico</option><option>Roca</option><option>Siniestro</option>
-                                <option>Tierra</option><option>Veneno</option><option>Volador</option>
-                            </select>
-                        </label>
-                        <label class="pokemon-field">Tipo secundario 
-                            <select id="type2" name="type2">
-                                <option value="">Sin tipo secundario</option>
-                                <option>Acero</option><option>Agua</option><option>Bicho</option>
-                                <option>Dragón</option><option>Eléctrico</option><option>Fantasma</option>
-                                <option>Fuego</option><option>Hada</option><option>Hielo</option>
-                                <option>Lucha</option><option>Normal</option><option>Planta</option>
-                                <option>Psíquico</option><option>Roca</option><option>Siniestro</option>
-                                <option>Tierra</option><option>Veneno</option><option>Volador</option>
-                            </select>
-                            <span class="optional-tag">OPCIONAL</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="pokemon-form-section">
                     <div class="pokemon-stats-heading">
                         <div>
-                            <h3><span>03</span> Valores individuales</h3>
+                            <h3><span>02</span> Estadísticas IVs</h3>
                             <p>Introduce un valor entre 0 y 31 para cada estadística.</p>
                         </div>
                         <span class="pokemon-iv-limit">MÁX. 31 IV</span>

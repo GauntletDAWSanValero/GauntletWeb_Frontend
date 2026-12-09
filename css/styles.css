@@ -21,9 +21,6 @@ body{/*seleccion estetica del body*/
 }
 /*ajustes del header*/
 
-
-
-
 .header-flex{
     display: flex;/*se pone la caja en modo flexible*/
     justify-content: space-between;/*distribuye el contenido poniendo el logo a la izquierda y el menu de subpaginas a la derecha*/
@@ -32,6 +29,16 @@ body{/*seleccion estetica del body*/
     gap: 20px;/*deja una separacion minima de 20 pixeles entre el logo y el menu para el caso de que se este usando una pantalla mas pequeña*/
 }
 
+.index-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap; 
+    gap: 20px;
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
 
 .nav-menu{
@@ -83,9 +90,10 @@ body{/*seleccion estetica del body*/
 
 
 
-.subtitle{/*ajustes de los subtitulos*/
+.text{/*ajustes de los subtitulos*/
     color: #78909c;/*ajusta el color*/
     font-size: 1rem;/*ajusta el tamaño*/
+    margin-bottom: 5px;
 }
 
 
@@ -225,7 +233,7 @@ button:active{
     font-size: 1.5rem;
 }
 
-.pokedex-link{
+.link{
     text-decoration: none;
 }
 

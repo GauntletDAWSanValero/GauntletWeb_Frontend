@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-    <header class="main-header">
-        <div class="container header-flex">
-            <h1 class="logo">PokeGauntlet</h1>
+<body class="pokedex-background">
+    <header class="pokedex-header">
+        <div class="container">
+            <h1 class="logo-pokedex">PokeGauntlet</h1>
             <nav class="nav-menu">
                 <ul>
                     <li><a href="#/" class="nav-btn active" data-path="home">Página principal</a></li>/<!--crea el enlace a la pagina home-->
@@ -21,12 +21,10 @@
         </div>
     </header>
 
-    <main class="main-content">
-        <div class="container">
-            <p id="api-status" class="api-status" role="status">Conectando con el backend…</p><!--confirmacion de conexion con el backend-->
-
+    <main class="container pokemon-page">
+        <div class="pokemon-form-card">
             <section id="view-home"><!--codigo pagina home-->
-                <div class="placeholder-card">
+                <div class="pokemon-form-heading">
                     <h2>Bienvenido a PokeGauntlet</h2>
                     <p class="subtitle">Comprueba la Pokedex: consulta y busca información sobre todos los pokemon obtenibles.</p>
                     <p class="subtitle">Gestiona tu equipo Pokémon: consulta, busca, añade, modifica y elimina registros.</p>

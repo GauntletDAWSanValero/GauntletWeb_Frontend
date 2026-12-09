@@ -91,6 +91,225 @@
                 <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
             </form>
         </section>
+    
+        <section class="pokemon-form-card">
+            <div class="pokemon-form-heading">
+                <span class="pokemon-form-kicker">AJUSTE DE EQUIPO</span>
+                <h2>Modificar Pokémon</h2>
+                <p>Configura los nuevos datos de tu compañero.</p>
+            </div>
+
+            <form id="create-form" class="pokemon-create-form">
+                <div class="pokemon-form-section">
+                    <h3><span>01</span> Información general</h3>
+                    <div class="pokemon-form-grid">
+                        <label class="pokemon-field">Especie:
+                            <select id="especie" name="especie">
+                                <option>Pidgey</option>
+                                <option>Pidgeotto</option>
+                                <option>Sinistea</option>
+                                <option>Pancham</option>
+                                <option>Yamask de Galar</option>
+                                <option>Rookidee</option>
+                                <option>Corvisquire</option>
+                            </select>
+                        </label>
+                        <label class="pokemon-field pokemon-field-wide">Apodo
+                            <input name="nickname" type="text" required maxlength="80">
+                        </label>
+                        <label class="pokemon-field">Nuevo nivel
+                            <input name="level" type="number" min="1" max="100" value="1" required>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pokemon-form-section">
+                    <h3><span>02</span> Tipos</h3>
+                    <div class="pokemon-form-grid">
+                        <label class="pokemon-field">Tipo secundario si ha evolucionado
+                            <select id="type2" name="type2">
+                                <option value="">Sin tipo secundario</option>
+                                <option>Acero</option><option>Agua</option><option>Bicho</option>
+                                <option>Dragón</option><option>Eléctrico</option><option>Fantasma</option>
+                                <option>Fuego</option><option>Hada</option><option>Hielo</option>
+                                <option>Lucha</option><option>Normal</option><option>Planta</option>
+                                <option>Psíquico</option><option>Roca</option><option>Siniestro</option>
+                                <option>Tierra</option><option>Veneno</option><option>Volador</option>
+                            </select>
+                            <span class="optional-tag">OPCIONAL</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pokemon-form-section">
+                    <div class="pokemon-stats-heading">
+                        <div>
+                            <h3><span>03</span> Valores individuales</h3>
+                            <p>Introduce un valor entre 0 y 31 para cada estadística.</p>
+                        </div>
+                        <span class="pokemon-iv-limit">MÁX. 31 IV</span>
+                    </div>
+                    <div class="pokemon-form-grid pokemon-iv-grid">
+                        <label class="pokemon-field">PS <input name="hp_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Ataque <input name="atk_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Defensa <input name="def_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">At. especial <input name="spa_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Def. especial <input name="spd_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Velocidad <input name="spe_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Habilidad:
+                            <select id="ability" name="ability">
+                                <option>Keen Eye</option>
+                                <option>Tangled Feet</option>
+                                <option>Big Pecks</option>
+                                <option>Hospitality</option>
+                                <option>Heatproof</option>
+                                <option>Iron Fist</option>
+                                <option>Mold Breaker</option>
+                                <option>Scrappy</option>
+                                <option>Wandering Spirit</option>
+                                <option>Unnerve</option>
+                            </select>
+                        </label>
+                        <label class="pokemon-field">Objeto:
+                            <select id="item" name="item">
+                                <option>Sin objeto</option>
+                                <option>Oran Berry</option>
+                                <option>Potion</option>
+                                <option>Chilan Berry</option>
+                                <option>Bright Powder</option>
+                            </select>
+                            <span class="optional-tag">OPCIONAL</span>
+                        </label>
+
+                        <label class="pokemon-field">Ubicación:
+                            <select id="location" name="location">
+                                <option>Route 1</option>
+                                <option>Route 21 North</option>
+                                <option>Route 22</option>
+                                <option>Viridian City</option>
+                                <option>Route 2</option>
+                                <option>Viridian Forest</option>
+                                <option>Pewter City</option>
+                            </select>
+                        </label>
+                        <label class="pokemon-field">Naturaleza:
+                            <select id="nature" name="nature_id">
+                                <option>Lonely</option>
+                                <option>Brave</option>
+                                <option>Adamant</option>
+                                <option>Naughty</option>
+                                <option>Bold</option>
+                                <option>Relaxed</option>
+                                <option>Impish</option>
+                                <option>Lax</option>
+                                <option>Timid</option>
+                                <option>Hasty</option>
+                                <option>Jolly</option>
+                                <option>Naive</option>
+                                <option>Modest</option>
+                                <option>Mild</option>
+                                <option>Quiet</option>
+                                <option>Rash</option>
+                                <option>Calm</option>
+                                <option>Gentle</option>
+                                <option>Sassy</option>
+                                <option>Careful</option>
+                                <option>Hardy</option>
+                                <option>Docile</option>
+                                <option>Bashful</option>
+                                <option>Quirky</option>
+                                <option>Serious</option>
+                            </select>
+                        </label>
+                        <label class="pokemon-field">Movimiento 1:
+                              <select id="move_1" name="move_1_id">
+                                <option>Tackle</option>
+                                <option>Flamethrower</option>
+                                <option>Hydro Pump</option>
+                                <option>Thunderbolt</option>
+                                <option>Leaf Blade</option>
+                                <option>Ice Beam</option>
+                                <option>Earthquake</option>
+                                <option>Close Combat</option>
+                                <option>Psychic</option>
+                                <option>Shadow Ball</option>
+                                <option>Dragon Claw</option>
+                                <option>Air Slash</option>
+                                <option>Sludge Bomb</option>
+                                <option>Swords Dance</option>
+                                <option>Protect</option>
+                              </select>
+                        </label>
+                        <label class="pokemon-field">Movimiento 2:
+                              <select id="move_2" name="move_2_id">
+                                <option>Tackle</option>
+                                <option>Flamethrower</option>
+                                <option>Hydro Pump</option>
+                                <option>Thunderbolt</option>
+                                <option>Leaf Blade</option>
+                                <option>Ice Beam</option>
+                                <option>Earthquake</option>
+                                <option>Close Combat</option>
+                                <option>Psychic</option>
+                                <option>Shadow Ball</option>
+                                <option>Dragon Claw</option>
+                                <option>Air Slash</option>
+                                <option>Sludge Bomb</option>
+                                <option>Swords Dance</option>
+                                <option>Protect</option>
+                              </select>
+                              <span class="optional-tag">OPCIONAL</span>
+                        </label>
+                        <label class="pokemon-field">Movimiento 3:
+                              <select id="move_3" name="move_3_id">
+                                <option>Tackle</option>
+                                <option>Flamethrower</option>
+                                <option>Hydro Pump</option>
+                                <option>Thunderbolt</option>
+                                <option>Leaf Blade</option>
+                                <option>Ice Beam</option>
+                                <option>Earthquake</option>
+                                <option>Close Combat</option>
+                                <option>Psychic</option>
+                                <option>Shadow Ball</option>
+                                <option>Dragon Claw</option>
+                                <option>Air Slash</option>
+                                <option>Sludge Bomb</option>
+                                <option>Swords Dance</option>
+                                <option>Protect</option>
+                              </select>
+                              <span class="optional-tag">OPCIONAL</span>
+                        </label>
+                        <label class="pokemon-field">Movimiento 4:
+                              <select id="move_4" name="move_4_id">
+                                <option>Tackle</option>
+                                <option>Flamethrower</option>
+                                <option>Hydro Pump</option>
+                                <option>Thunderbolt</option>
+                                <option>Leaf Blade</option>
+                                <option>Ice Beam</option>
+                                <option>Earthquake</option>
+                                <option>Close Combat</option>
+                                <option>Psychic</option>
+                                <option>Shadow Ball</option>
+                                <option>Dragon Claw</option>
+                                <option>Air Slash</option>
+                                <option>Sludge Bomb</option>
+                                <option>Swords Dance</option>
+                                <option>Protect</option>
+                              </select>
+                              <span class="optional-tag">OPCIONAL</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pokemon-form-actions">
+                    <span>Revisa los datos antes de registrar tu Pokémon.</span>
+                    <button type="submit" class="pokedex-button pokemon-submit">Guardar Cambios</button>
+                </div>
+                <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
+            </form>
+        </section>
     </main>
 
     <script>

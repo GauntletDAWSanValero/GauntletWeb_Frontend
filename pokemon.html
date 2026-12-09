@@ -17,7 +17,7 @@
     </header>
 
     <main class="container pokemon-page">
-        <section class="pokemon-form-card">
+        <section class="pokemon-form-card"><!--Creacion de un pokemon-->
             <div class="pokemon-form-heading">
                 <span class="pokemon-form-kicker">REGISTRO DE EQUIPO</span>
                 <h2>Añadir Pokémon</h2>
@@ -54,7 +54,7 @@
                         </div>
                         <span class="pokemon-iv-limit">MÁX. 31 IV</span>
                     </div>
-                    <div class="pokemon-form-grid pokemon-iv-grid">
+                    <div class="pokemon-form-grid pokemon-iv-grid"><!--nuevas IV-->
                         <label class="pokemon-field">PS <input name="hp_iv" type="number" min="0" max="31" value="0" required></label>
                         <label class="pokemon-field">Ataque <input name="atk_iv" type="number" min="0" max="31" value="0" required></label>
                         <label class="pokemon-field">Defensa <input name="def_iv" type="number" min="0" max="31" value="0" required></label>
@@ -71,6 +71,7 @@
                 <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
             </form>
         </section>
+        <script src="js/pokemon.js"></script>
     </main>
 
     <script>

@@ -22,7 +22,7 @@
 
     <main class="container pokemon-page">
         <div class="pokemon-form-card">
-            <section id="view-home"><!--codigo pagina home-->
+            <section id="view-home">
                 <div class="pokemon-form-heading">
                     <h2>Bienvenido a PokeGauntlet</h2>
                     <p class="text">Comprueba la Pokedex: consulta y busca información sobre todos los pokemon obtenibles.</p>
@@ -31,6 +31,75 @@
                 </div>
             </section>
         </div>
+
+        <section id="lista-pokedex" class="page container">
+                <div class="pokemon-form-card">
+                    <h2 class="pokedex-subtitle"> 
+                        Pokemon Box FireRed Gauntlet
+                    </h2>
+                    <div id="pokedex" class="pokedex-table-container">
+                        <table class="pokedex-table">
+                            <thead>
+                                <tr>
+                                    <th>Nickname</th>
+                                    <th>Image</th>
+                                    <th>Level</th>
+                                    <th>Type 1</th>
+                                    <th>Type 2</th>
+                                    <th>HP</th>
+                                    <th>Attack</th>
+                                    <th>Defense</th>
+                                    <th>Sp.Attack</th>
+                                    <th>Sp.Defense</th>
+                                    <th>Speed</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pokedex_body">
+                                <tr>
+                                    <td>Goku</td>
+                                    <td><img src="/assets/sprites/pidgey.png" alt="Pidgey"></td>
+                                    <td>5</td>
+                                    <td class="normal">Normal</td>
+                                    <td class="flying">Flying</td>
+                                    <!-- Las estadísticas se calcularían con el backend, pero no tenemos suficiente nivel -->
+                                    <td>19</td>
+                                    <td>10</td>
+                                    <td>10</td>
+                                    <td>9</td>
+                                    <td>9</td>
+                                    <td>12</td>
+                                </tr>
+                                <tr>
+                                    <td>Ash Ketchum</td>
+                                    <td><img src="/assets/sprites/corvisquire.png" alt="Corvisquire"></td>
+                                    <td>22</td>
+                                    <td class="flying">Flying</td>
+                                    <td></td>
+                                    <td>61</td>
+                                    <td>41</td>
+                                    <td>34</td>
+                                    <td>27</td>
+                                    <td>31</td>
+                                    <td>45</td>
+                                </tr>
+                                <tr>
+                                    <td>Misty</td>
+                                    <td><img src="/assets/sprites/pancham.png" alt="Pancham"></td>
+                                    <td>16</td>
+                                    <td class="fighting">Fighting</td>
+                                    <td class="dark">Dark</td>
+                                    <td>52</td>
+                                    <td>36</td>
+                                    <td>29</td>
+                                    <td>19</td>
+                                    <td>25</td>
+                                    <td>18</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
     </main>
     <script src="js/app.js"></script>
 </body>

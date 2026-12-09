@@ -1,144 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokemon FireRed Gauntlet Web</title>
+    <title>Añadir Pokémon | PokeGauntlet</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-    <header class="main-header">
-        <div class="container header-flex">
-            <h1 class="logo">PokeGauntlet</h1>
-            <nav class="nav-menu">
-                <ul>
-                    <li><a href="#/" class="nav-btn active" data-path="home">Página principal</a></li>/<!--crea el enlace a la pagina home-->
-                    <li><a href="#/lista" class="nav-btn" data-path="lista">Mis Pokemon</a></li><!--crea el enlace a la pagina lista-->
-                    <li><a href="#/busqueda" class="nav-btn" data-path="busqueda">Buscar Por Nombre</a></li><!--crea el enlace a la pagina busqueda-->
-                    <li><a href="#/anadir" class="nav-btn" data-path="anadir">Añadir Pokémon</a></li><!--crea el enlace a la pagina añadir-->
-                    <li><a href="#/modificar" class="nav-btn" data-path="modificar">Modificar datos</a></li><!--crea el enlace a la pagina modificar--> 
-                    <li><a href="#/eliminar" class="nav-btn" data-path="eliminar">Eliminar Pokémon</a></li><!--crea el enlace a la pagina eliminar-->
-                </ul>
-            </nav>
+<body class="pokedex-background">
+    <header class="pokedex-header">
+        <div class="container pokemon-header-flex">
+            <a class="pokedex-link" href="index.html">
+                <h1 class="logo-pokedex">PokeGauntlet</h1>
+            </a>
         </div>
     </header>
 
-    <main>
-        <div>
-            <section id="view-lista" class="subpage"><!--creacion de la pagina lista-->
-                <div class="section-card">
-                    <h2>Pokémon registrados</h2>
-                    <div id="pokemon-list" class="pokemon-list"><p>Abre esta sección para cargar la Pokédex.</p></div>
-                </div>
-            </section>
+    <main class="container pokemon-page">
+        <section class="pokemon-form-card">
+            <div class="pokemon-form-heading">
+                <span class="pokemon-form-kicker">REGISTRO DE EQUIPO</span>
+                <h2>Añadir Pokémon</h2>
+                <p>Configura los datos de tu nuevo compañero para incorporarlo al equipo.</p>
+            </div>
 
-            <section id="view-busqueda" class="subpage"><!--creacion de la pagina busqueda-->
-                <div class="section-card">
-                    <h2>Buscar Pokémon</h2>
-                    <form id="search-form" class="form-grid">
-                        <label>Nombre o ID <input name="pokemon" required placeholder="Ej. Pikachu"></label><!--Se introduce el nombre op el ID del pokemon-->
-                        <button type="submit">Buscar</button><!--Boton de busqueda-->
-                    </form>
-                    <div id="search-result" class="result-area" aria-live="polite"></div>
+            <form id="create-form" class="pokemon-create-form">
+                <div class="pokemon-form-section">
+                    <h3><span>01</span> Información general</h3>
+                    <div class="pokemon-form-grid">
+                        <label class="pokemon-field pokemon-field-wide">Apodo
+                            <input name="nickname" type="text" required maxlength="80" placeholder="Ej. Pikachu">
+                        </label>
+                        <label class="pokemon-field">Nivel
+                            <input name="level" type="number" min="1" max="100" value="1" required>
+                        </label>
+                    </div>
                 </div>
-            </section>
 
-            <section id="view-anadir" class="subpage"><!--creacion de la pagina añadir-->
-                <div class="section-card">
-                    <h2>Añadir Pokémon</h2>
-                    <form id="create-form" class="form-grid"><!--Creacion de un pokemon, con un limite de niveles de 100 y un limite de IV de 31 en cada estadistica-->
-                        <label>Apodo <input name="nickname" required maxlength="80"></label><!--ajuste del nombre-->
-                        <label>Nivel <input name="level" type="number" min="1" max="100" value="1" required></label><!--ajuste del nivel-->
-                        <label>HP IV<input name="hp_iv" type="number" min="0" max="31" value="0" required></label><!--ajuste de la vida base-->
-                        <label>Atq IV<input name="atk_iv" type="number" min="0" max="31" value="0" required></label><!--ajuste del ataque base-->
-                        <label>Def IV<input name="def_iv" type="number" min="0" max="31" value="0" required></label><!--ajuste de la defensa base-->
-                        <label>Sp Atq IV <input name="spa_iv" type="number" min="0" max="31" value="0" required></label><!--ajuste del ataque especial base-->
-                        <label>Sp Def IV <input name="spd_iv" type="number" min="0" max="31" value="0" required></label><!--ajuste de la defensa especial base-->
-                        <label>Spd IV <input name="spe_iv" type="number" min="0" max="31" value="0" required></label><!--ajuste de la velocidad base-->
-                        <div class="form-group">
-                            <label for="type1">Primer Tipo:</label><!--Seleccion del primer tipo-->
+                <div class="pokemon-form-section">
+                    <h3><span>02</span> Tipos</h3>
+                    <div class="pokemon-form-grid">
+                        <label class="pokemon-field">Tipo principal
                             <select id="type1" name="type1" required>
                                 <option value="">Selecciona el tipo principal</option>
-                                <option value="Acero">Acero</option>
-                                <option value="Agua">Agua</option>
-                                <option value="Bicho">Bicho</option>
-                                <option value="Dragón">Dragón</option>
-                                <option value="Eléctrico">Eléctrico</option>
-                                <option value="Fantasma">Fantasma</option>
-                                <option value="Fuego">Fuego</option>
-                                <option value="Hada">Hada</option>
-                                <option value="Hielo">Hielo</option>
-                                <option value="Lucha">Lucha</option>
-                                <option value="Normal">Normal</option>
-                                <option value="Planta">Planta</option>
-                                <option value="Psíquico">Psíquico</option>
-                                <option value="Roca">Roca</option>
-                                <option value="Siniestro">Siniestro</option>
-                                <option value="Tierra">Tierra</option>
-                                <option value="Veneno">Veneno</option>
-                                <option value="Volador">Volador</option>
+                                <option>Acero</option><option>Agua</option><option>Bicho</option>
+                                <option>Dragón</option><option>Eléctrico</option><option>Fantasma</option>
+                                <option>Fuego</option><option>Hada</option><option>Hielo</option>
+                                <option>Lucha</option><option>Normal</option><option>Planta</option>
+                                <option>Psíquico</option><option>Roca</option><option>Siniestro</option>
+                                <option>Tierra</option><option>Veneno</option><option>Volador</option>
                             </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="type2">Primer Tipo:</label><!--Seleccion del segundo tipo tipo-->
-                            <select id="type2" name="type2" optional>
-                                <option value="">Selecciona el tipo secundario</option>
-                                <option value="Acero">Acero</option>
-                                <option value="Agua">Agua</option>
-                                <option value="Bicho">Bicho</option>
-                                <option value="Dragón">Dragón</option>
-                                <option value="Eléctrico">Eléctrico</option>
-                                <option value="Fantasma">Fantasma</option>
-                                <option value="Fuego">Fuego</option>
-                                <option value="Hada">Hada</option>
-                                <option value="Hielo">Hielo</option>
-                                <option value="Lucha">Lucha</option>
-                                <option value="Normal">Normal</option>
-                                <option value="Planta">Planta</option>
-                                <option value="Psíquico">Psíquico</option>
-                                <option value="Roca">Roca</option>
-                                <option value="Siniestro">Siniestro</option>
-                                <option value="Tierra">Tierra</option>
-                                <option value="Veneno">Veneno</option>
-                                <option value="Volador">Volador</option>
+                        </label>
+                        <label class="pokemon-field">Tipo secundario 
+                            <select id="type2" name="type2">
+                                <option value="">Sin tipo secundario</option>
+                                <option>Acero</option><option>Agua</option><option>Bicho</option>
+                                <option>Dragón</option><option>Eléctrico</option><option>Fantasma</option>
+                                <option>Fuego</option><option>Hada</option><option>Hielo</option>
+                                <option>Lucha</option><option>Normal</option><option>Planta</option>
+                                <option>Psíquico</option><option>Roca</option><option>Siniestro</option>
+                                <option>Tierra</option><option>Veneno</option><option>Volador</option>
                             </select>
+                            <span class="optional-tag">OPCIONAL</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pokemon-form-section">
+                    <div class="pokemon-stats-heading">
+                        <div>
+                            <h3><span>03</span> Valores individuales</h3>
+                            <p>Introduce un valor entre 0 y 31 para cada estadística.</p>
                         </div>
-                        <button type="submit">Guardar Pokémon</button><!--boton de ejecucion-->
-                    </form>
+                        <span class="pokemon-iv-limit">MÁX. 31 IV</span>
+                    </div>
+                    <div class="pokemon-form-grid pokemon-iv-grid">
+                        <label class="pokemon-field">PS <input name="hp_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Ataque <input name="atk_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Defensa <input name="def_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">At. especial <input name="spa_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Def. especial <input name="spd_iv" type="number" min="0" max="31" value="0" required></label>
+                        <label class="pokemon-field">Velocidad <input name="spe_iv" type="number" min="0" max="31" value="0" required></label>
+                    </div>
                 </div>
-            </section>
 
-            <section id="view-modificar" class="subpage"><!--creacion de la pagina modificar-->
-                <div class="section-card">
-                    <h2>Modificar Pokémon</h2>
-                    <p class="subtitle">Indica el ID del registro y únicamente los campos que quieras cambiar.</p>
-                    <form id="edit-form" class="form-grid">
-                        <label>ID del Pokémon <input name="pokemon" required placeholder="Ej. 1"></label><!--Se introduce el ID del pokemon-->
-                        <label>Nuevo apodo <input name="nickname" maxlength="80"></label><!--Se introduce el nuevo nombre-->
-                        <label>Nivel <input name="level" type="number" min="1" max="100"></label><!--Se introduce el nivel-->
-                        <label>IV PS <input name="hp_iv" type="number" min="0" max="31"></label><!--Se introducen los IV de vida-->
-                        <label>IV Ataque <input name="atk_iv" type="number" min="0" max="31"></label><!--Se introducen los IV de ataque-->
-                        <label>IV Defensa <input name="def_iv" type="number" min="0" max="31"></label><!--Se introducen los IV de defensa-->
-                        <label>IV At. especial <input name="spa_iv" type="number" min="0" max="31"></label><!--Se introducen los IV de ataque especial-->
-                        <label>IV Def. especial <input name="spd_iv" type="number" min="0" max="31"></label><!--Se introducen los IV de defensa elpecial-->
-                        <label>IV Velocidad <input name="spe_iv" type="number" min="0" max="31"></label><!--Se introducen los IV de velocidad-->
-                        <button type="submit">Guardar cambios</button><!--Boton de ejecucion-->
-                    </form>
+                <div class="pokemon-form-actions">
+                    <span>Revisa los datos antes de registrar tu Pokémon.</span>
+                    <button type="submit" class="pokedex-button pokemon-submit">Guardar Pokémon</button>
                 </div>
-            </section>
-
-            <section id="view-eliminar" class="subpage"><!--creacion de la pagina eliminar-->
-                <div class="section-card">
-                    <h2>Eliminar Pokémon</h2>
-                    <form id="delete-form" class="form-grid">
-                        <label>ID o apodo <input name="pokemon" required placeholder="Ej. 1 o Pikachu"></label><!--Se introduce el nombre o el ID del pokemon a eliminar-->
-                        <button type="submit" class="danger-button">Eliminar Pokémon</button><!--Boton de ejecucion(con el propio navegador pidiendo confirmacion)-->
-                    </form>
-                </div>
-            </section>
-        </div>
+                <p id="pokemon-form-feedback" class="pokemon-form-feedback" role="status" aria-live="polite"></p>
+            </form>
+        </section>
     </main>
+
+    <script>
+        // Simulación visual: muestra una confirmación sin enviar datos al servidor.
+        document.getElementById('create-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+            document.getElementById('pokemon-form-feedback').textContent =
+                '¡Pokémon preparado! (Vista de demostración: no se han guardado datos.)';
+        });
+    </script>
 </body>
 </html>
